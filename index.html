@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Form with Javascript</title>
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            width: 300px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        input:focus{
+            outline: none;
+            border: 1px solid #4a90e2;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: rgb(115, 167, 213);
+            color: black;
+            border-radius: 5px;
+            border: none;
+            width: 100%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: rgb(42, 85, 126);
+        }
+    </style>
+</head>
+
+<body>
+    <form>
+
+        <h2>Login</h2>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" oninput="clearError(); checkInput()">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" oninput="clearError(); checkInput()">
+        <p id="error" style="color:red;"></p>
+        <button type="button" onclick="validateForm()" disabled>Login</button>
+    </form>
+    <script>
+        function checkInput(){
+            let email=document.getElementById("email").value;
+            let password=document.getElementById("password").value;
+            let button=document.querySelector("button");
+
+            if(email.trim()===""||password.trim()===""){
+                button.disabled=true;
+                button.style.opacity="0.5";
+            } else{
+                button.disabled=false;
+                button.style.opacity="1";
+            }
+        }
+        function clearError(){
+            document.getElementById("error").innerText="";
+
+            document.getElementById("email").style.border="1px solid #ccc";
+            document.getElementById("password").style.border="1px solid #ccc";
+        }
+        function validateForm() {
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let error = document.getElementById("error");
+
+            if (email.trim() === "" || password.trim() === "") {
+                error.style.color="red";
+                error.innerText = "Please fill all fields";   
+
+                document.getElementById("email").style.border="1px solid red";
+                document.getElementById("password").style.border="1px solid red";
+            } 
+
+            else if (!email.includes("@")){
+                error.style.color="red";
+                error.innerText="Enter valid email";
+            }
+            else if (password.length<6) {
+                error.style.color="red";
+                error.innerText="Password must be at least 6 characters";
+
+            }
+            
+            else {
+                error.style.color="green";
+                error.innerText = "Login Successful!";
+
+                document.getElementById("email").value="";
+                document.getElementById("password").value="";
+            }
+        }
+
+    </script>
+</body>
+
+</html>
